@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDM Analytics LLC — Strategic Positioning, Competitive Moat &amp; Operating Blueprint</title>
+<style>
+  :root {
+    --bg-primary: #060d18;
+    --bg-secondary: #0b1628;
+    --bg-card: #0f1e36;
+    --bg-elevated: #142744;
+    --border-subtle: #1e3557;
+    --border-gold: rgba(212, 175, 55, 0.35);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --gold: #d4af37;
+    --gold-light: #f3d06b;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --rose: #fb7185;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Navigation */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6, 13, 24, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.9rem 2rem;
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+  .brand-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .brand-sub {
+    font-size: 0.72rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    display: block;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* Container */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 4.5rem 0 3.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.08), transparent 45%),
+                radial-gradient(circle at 15% 80%, rgba(56, 189, 248, 0.07), transparent 45%);
+  }
+  .doc-pill {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.76rem;
+    color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid var(--border-gold);
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.25rem;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.18;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    color: #ffffff;
+  }
+  h1 span { color: var(--gold); }
+  .hero-lead {
+    font-size: 1.12rem;
+    color: var(--text-secondary);
+    max-width: 840px;
+    margin-bottom: 2rem;
+  }
+  .meta-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .meta-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+  .meta-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+  .meta-val {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* Section styling */
+  section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .section-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--cyan);
+    margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.85rem;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+  }
+  .section-intro {
+    color: var(--text-secondary);
+    max-width: 820px;
+    margin-bottom: 2.25rem;
+    font-size: 1rem;
+  }
+
+  /* Grid Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 1.65rem;
+  }
+  .card.gold-accent {
+    border-color: var(--border-gold);
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.06), var(--bg-card));
+  }
+  .card h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.22rem;
+    color: #ffffff;
+    margin-bottom: 0.65rem;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.22rem 0.55rem;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+  }
+  .badge-gold { background: rgba(212, 175, 55, 0.16); color: var(--gold-light); }
+  .badge-cyan { background: rgba(56, 189, 248, 0.15); color: var(--cyan); }
+  .badge-emerald { background: rgba(52, 211, 153, 0.15); color: var(--emerald); }
+
+  ul.clean-list {
+    list-style: none;
+    margin-top: 0.75rem;
+  }
+  ul.clean-list li {
+    position: relative;
+    padding-left: 1.25rem;
+    margin-bottom: 0.6rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+  }
+  ul.clean-list li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+  ul.clean-list li strong { color: var(--text-primary); }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--bg-card);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+  }
+  th {
+    background: var(--bg-elevated);
+    color: var(--gold-light);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.95rem 1.1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  td {
+    padding: 0.95rem 1.1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  td strong { color: var(--text-primary); }
+
+  /* Interactive Revenue & Economics Simulator */
+  .sim-box {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-gold);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 1.5rem;
+  }
+  .sim-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .control-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.45rem;
+  }
+  .control-group label span {
+    color: var(--gold-light);
+    font-weight: 700;
+    font-family: ui-monospace, monospace;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+  .sim-outputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .kpi-tile {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 1.15rem;
+  }
+  .kpi-title {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+  }
+  .kpi-number {
+    font-family: ui-monospace, monospace;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--emerald);
+  }
+  .kpi-sub {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+  }
+
+  /* Timeline */
+  .step-num {
+    font-family: ui-monospace, monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+
+  /* Footer */
+  footer {
+    padding: 3rem 0;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+  .disclaimer {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="34" height="34" rx="7" fill="#0f1e36" stroke="#d4af37" stroke-width="1.5"/>
+        <path d="M7 25 C12 24, 15 14, 20 13 C24 12, 26 9, 29 8" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M7 21 C13 21, 17 19, 22 17 C25 16, 27 15, 29 14" stroke="#d4af37" stroke-width="1.8" stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <span class="brand-title">SDM ANALYTICS LLC</span>
+        <span class="brand-sub">Strategic Positioning &amp; Operating Blueprint</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#positioning">Core Positioning</a>
+      <a href="#moat">Competitive Moat</a>
+      <a href="#pillars">Two-Pillar Model</a>
+      <a href="#economics">Unit Economics</a>
+      <a href="#workflow">Operating Cadence</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="container">
+    <div class="doc-pill">DOCUMENT ID: SDM-SP-2026-14 &bull; SOLO RESEARCH &amp; PROPRIETARY ANALYTICS ARCHITECTURE</div>
+    <h1>Positioning <span>SDM Analytics LLC</span> as a High-Margin Quantitative Rates &amp; STIR Research Enterprise</h1>
+    <p class="hero-lead">
+      A definitive strategic blueprint for operating SDM Analytics LLC without external acquisition pressure—combining an institutional-grade weekly subscription newsletter (<strong>Curve Dynamics</strong>) with proprietary R and Python continuous-time Ornstein-Uhlenbeck execution tools for your own CME SOFR (<code>SR3</code>) and U.S. Treasury futures book.
+    </p>
+
+    <div class="meta-strip">
+      <div class="meta-card">
+        <div class="meta-label">Principal &amp; Founder</div>
+        <div class="meta-val">Samir Sharma &bull; New York, NY</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Flagship Publication</div>
+        <div class="meta-val">Curve Dynamics (Weekly Brief)</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Core Asset Universe</div>
+        <div class="meta-val">CME SR3, ZT, ZF, ZN, ZB Spreads</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Operating Overhead</div>
+        <div class="meta-val">~1–2 Hrs/Day &bull; 90%–95%+ Margin</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="positioning">
+  <div class="container">
+    <div class="section-kicker">01 &bull; Strategic Identity &amp; Path Selection</div>
+    <h2>Why Solo Quantitative Publishing + Proprietary Trading Beats Enterprise SaaS</h2>
+    <p class="section-intro">
+      When a firm is not built for a corporate buyout, maintaining external client API bridges, handling broker outage tickets, and supporting multi-user software creates unnecessary operational drag. Keeping your R/Python execution stack strictly internal while monetizing the analytical output via subscriptions maximizes net margin, regulatory clarity, and founder autonomy.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Strategic Dimension</th>
+            <th>External FinTech SaaS / M&amp;A Path</th>
+            <th>SDM Solo Research + Proprietary Book (Chosen Path)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Primary Value Engine</strong></td>
+            <td>Commercial client API bridges, SaaS subscriptions, and brokerage DART generation for a future acquirer.</td>
+            <td><strong>Dual Cash Flow:</strong> High-margin weekly quantitative research subscriptions + proprietary <code>SR3</code>/Treasury spread trading.</td>
+          </tr>
+          <tr>
+            <td><strong>Codebase Deployment</strong></td>
+            <td>Customer-facing software requiring cross-OS testing, support SLAs, and version compatibility.</td>
+            <td><strong>Strictly Internal Engine:</strong> Runs locally on your machine in minutes at the daily close with zero client support tickets.</td>
+          </tr>
+          <tr>
+            <td><strong>Daily Time Commitment</strong></td>
+            <td>Full-time engineering, customer onboarding, and production debugging.</td>
+            <td><strong>~1–2 Hours/Day:</strong> Automated EOD data ingestion, OU calibration, and ~30-minute Sunday newsletter compilation.</td>
+          </tr>
+          <tr>
+            <td><strong>Operating Profit Margin</strong></td>
+            <td>65% – 80% (reduced by cloud infrastructure, liability insurance, and support overhead).</td>
+            <td><strong>90% – 95%+</strong> (static GitHub Pages, standard email delivery, and free CME/Yahoo/FRED EOD data).</td>
+          </tr>
+          <tr>
+            <td><strong>Regulatory &amp; Tax Profile</strong></td>
+            <td>Requires commercial software liability controls and vendor diligence audits.</td>
+            <td><strong>Clean Publisher's Exemption</strong> for impersonal research + <strong>IRC Section 1256 (60/40)</strong> &amp; NY/NYC tax-exempt T-Bills on personal trading.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="moat">
+  <div class="container">
+    <div class="section-kicker">02 &bull; Competitive Landscape &amp; Defensible Moat</div>
+    <h2>Occupying an Uncontested Niche in Short-Term Interest Rate &amp; Curve Research</h2>
+    <p class="section-intro">
+      Existing futures newsletters split between agricultural seasonal calendars and broad discretionary macro commentary. Almost no independent publication delivers reproducible stochastic curve math tailored to retail-sized CME <code>SR3</code> and DV01-weighted Treasury spreads.
+    </p>
+
+    <div class="table-wrap" style="margin-bottom: 2rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>Market Segment</th>
+            <th>Representative Players</th>
+            <th>Core Methodology</th>
+            <th>SDM Analytics (Curve Dynamics) Advantage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Commodity Seasonal Spread Services</strong></td>
+            <td>Moore Research Center (MRCI), SeasonAlgo</td>
+            <td>Historical calendar-date seasonality across grains, livestock, and energy.</td>
+            <td>Replaces backward-looking calendar dates with <strong>continuous-time Ornstein-Uhlenbeck (OU) equilibrium math</strong> and FOMC/repo-turn regime gating.</td>
+          </tr>
+          <tr>
+            <td><strong>Discretionary Macro &amp; STIR Substacks</strong></td>
+            <td>Curve Advisor &amp; independent fixed-income writers</td>
+            <td>Qualitative central bank commentary, rate essays, and introductory STIR primers.</td>
+            <td>Delivers <strong>actionable weekly EOD Z-score surveillance tables</strong>, exact half-life metrics (&tau;<sub>1/2</sub>), and <code>quantmod</code> equilibrium band charts.</td>
+          </tr>
+          <tr>
+            <td><strong>Sell-Side Bank Rates Desks</strong></td>
+            <td>Primary dealer rates strategy notes ($5k–$25k+/yr)</td>
+            <td>Multi-billion-dollar OTC swap, swaption, and basis commentary for institutional funds.</td>
+            <td>Translates institutional curve-neutrality math into <strong>accessible, low-margin CME <code>SR3</code> butterflies and <code>TUF</code>/<code>FYT</code>/<code>NOB</code> spreads</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge badge-gold">Moat 01 &bull; Mathematical Rigor</span>
+        <h3>Continuous-Time OU Precision</h3>
+        <p style="color: var(--text-secondary); font-size: 0.93rem;">
+          Subscribers receive exact AR(1) &rarr; OU speed of reversion (&kappa;), asymptotic mean (&theta;), stationary band (&sigma;<sub>eq</sub>), and half-life (&tau;<sub>1/2</sub>) metrics—filtering out slow-drifting spreads before capital is committed.
+        </p>
+      </div>
+      <div class="card">
+        <span class="badge badge-cyan">Moat 02 &bull; Structural Risk Control</span>
+        <h3>FOMC, IMM &amp; Repo-Turn Gates</h3>
+        <p style="color: var(--text-secondary); font-size: 0.93rem;">
+          Automated regime rules suppress directional 2-leg calendars 24 hours before Tier-1 macro prints (FOMC, CPI, NFP, Core PCE), roll strips across CME IMM windows, and flag quarter-end SOFR funding squeezes.
+        </p>
+      </div>
+      <div class="card">
+        <span class="badge badge-emerald">Moat 03 &bull; Verifiable Transparency</span>
+        <h3>Git-Timestamped Research</h3>
+        <p style="color: var(--text-secondary); font-size: 0.93rem;">
+          Every monograph (<code>SDM-QR-2026-12</code>), derivation tutorial, and weekly EOD Z-score log is version-controlled and reproducible—building institutional trust without opaque "black-box trade alerts."
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pillars">
+  <div class="container">
+    <div class="section-kicker">03 &bull; Operating Architecture &amp; Monetization</div>
+    <h2>The Two-Pillar Business Model &amp; Membership Structure</h2>
+    <p class="section-intro">
+      SDM Analytics LLC separates public quantitative research publishing from private proprietary execution—preserving clean compliance boundaries while compounding two complementary revenue streams.
+    </p>
+
+    <div class="grid-2" style="margin-bottom: 2.25rem;">
+      <div class="card gold-accent">
+        <span class="badge badge-gold">Pillar 01 &bull; External Revenue</span>
+        <h3>Curve Dynamics Weekly Research</h3>
+        <p style="color: var(--text-secondary); font-size: 0.94rem;">
+          Published every Sunday afternoon via <code>sdm_weekly_brief_builder.R</code>, giving independent quants, engineers, and family offices a concise weekly roadmap of the U.S. rates curve.
+        </p>
+        <ul class="clean-list">
+          <li><strong>Weekly OU Surveillance Matrix:</strong> 3-leg <code>SR3</code> butterflies, 2-leg <code>SR3</code> calendars, and DV01-weighted 2s5s/5s10s/10s30s Treasury curve spreads.</li>
+          <li><strong>Monday–Friday Catalyst Schedule:</strong> Pre-mapped FOMC/CPI/NFP windows, CME IMM roll dates, and quarter-end repo turns.</li>
+          <li><strong>Visual Equilibrium Charts:</strong> Dark-mode <code>quantmod</code> charts displaying &theta; and &plusmn;1.75&sigma;<sub>eq</sub> bands directly on quarter-tick spread panels.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-cyan">Pillar 02 &bull; Internal Compounding</span>
+        <h3>Proprietary R &amp; Python Analytics Stack</h3>
+        <p style="color: var(--text-secondary); font-size: 0.94rem;">
+          Kept strictly private for managing your own LLC futures book—never distributed or supported as retail client software.
+        </p>
+        <ul class="clean-list">
+          <li><strong><code>sdm_sr3_ou_engine.R</code>:</strong> Rolling 60-day `data.table` OU calibration, zero-lookahead walk-forward testing, and volatility-targeted lot sizing.</li>
+          <li><strong><code>sdm_ibkr_bridge.py</code>:</strong> Local `IB Gateway` socket execution for native CME `BAG` combo limit orders on 0.0025-tick increments with a 20% margin cap.</li>
+          <li><strong>T-Bill Collateral Stacking:</strong> 80%+ unencumbered equity parked in short-term U.S. Treasury Bills (exempt from NY State and NYC local income taxes).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge badge-emerald">Tier 01 &bull; Top-of-Funnel</span>
+        <h3>Open Research &mdash; $0 / mo</h3>
+        <ul class="clean-list">
+          <li><strong>Monograph Access:</strong> Full mathematical whitepapers (<code>SDM-QR-2026-12</code>) and interactive HTML derivation tutorials.</li>
+          <li><strong>Monthly Curve Recap:</strong> High-level macro regime commentary and sample historical Z-score charts.</li>
+          <li><strong>Purpose:</strong> Organic discovery via GitHub Pages, LinkedIn, and quantitative finance communities.</li>
+        </ul>
+      </div>
+
+      <div class="card gold-accent">
+        <span class="badge badge-gold">Tier 02 &bull; Core Flagship</span>
+        <h3>Curve Dynamics Pro &mdash; $49 / mo ($449 / yr)</h3>
+        <ul class="clean-list">
+          <li><strong>Full Sunday Brief:</strong> Complete weekly <code>SR3</code> butterfly, calendar, and Treasury curve Z-score &amp; half-life tables.</li>
+          <li><strong>Weekly Regime Gate:</strong> Exact Monday–Friday Tier-1 event buffers, IMM roll flags, and repo-turn alerts.</li>
+          <li><strong>Target Audience:</strong> Independent futures traders, software engineers, and quantitative researchers.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-cyan">Tier 03 &bull; Institutional &amp; Desk</span>
+        <h3>Quant Desk &amp; Family Office &mdash; $99 / mo ($899 / yr)</h3>
+        <ul class="clean-list">
+          <li><strong>Machine-Readable Feeds:</strong> Weekly JSON/CSV parameter tables (&kappa;, &theta;, &sigma;<sub>eq</sub>, &tau;<sub>1/2</sub>, and regime flags) for internal desk ingestion.</li>
+          <li><strong>Extended Curve Strip:</strong> Back-end Red/Green/Blue <code>SR3</code> pack butterflies and cross-curve <code>SR3</code>-vs.-Treasury carry matrices.</li>
+          <li><strong>Target Audience:</strong> Family offices, RIA fixed-income desks, and systematic prop traders.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="economics">
+  <div class="container">
+    <div class="section-kicker">04 &bull; Interactive Unit Economics &amp; Cash-Flow Model</div>
+    <h2>Dual-Engine Revenue &amp; Return Simulator</h2>
+    <p class="section-intro">
+      Adjust subscriber counts, annual plan mix, proprietary trading capital, and expected annual <code>SR3</code> + T-Bill return to model combined gross annual cash flow for SDM Analytics LLC.
+    </p>
+
+    <div class="sim-box">
+      <div class="sim-controls">
+        <div class="control-group">
+          <label for="proSubs">Curve Dynamics Pro ($49/mo) <span id="proSubsVal">180</span></label>
+          <input type="range" id="proSubs" min="0" max="600" step="10" value="180">
+        </div>
+        <div class="control-group">
+          <label for="deskSubs">Quant Desk Tier ($99/mo) <span id="deskSubsVal">45</span></label>
+          <input type="range" id="deskSubs" min="0" max="200" step="5" value="45">
+        </div>
+        <div class="control-group">
+          <label for="propCap">Proprietary Futures Equity ($) <span id="propCapVal">$50,000</span></label>
+          <input type="range" id="propCap" min="10000" max="250000" step="5000" value="50000">
+        </div>
+        <div class="control-group">
+          <label for="propRet">Target Annual SR3 + T-Bill Return <span id="propRetVal">25%</span></label>
+          <input type="range" id="propRet" min="12" max="35" step="1" value="25">
+        </div>
+      </div>
+
+      <div class="sim-outputs">
+        <div class="kpi-tile">
+          <div class="kpi-title">Newsletter ARR (Gross)</div>
+          <div class="kpi-number" id="kpiNewsletter">$159,300</div>
+          <div class="kpi-sub" id="kpiTotalSubs">225 active paid subscribers</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-title">Proprietary Trading Gain</div>
+          <div class="kpi-number" id="kpiTrading">$12,500</div>
+          <div class="kpi-sub">60/40 Sec. 1256 + NY-exempt T-Bills</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-title">Combined Annual Gross</div>
+          <div class="kpi-number" id="kpiCombined" style="color: var(--gold-light);">$171,800</div>
+          <div class="kpi-sub">~93%+ operating margin (~$160k+ net)</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-title">Effective Hourly Yield</div>
+          <div class="kpi-number" id="kpiHourly" style="color: var(--cyan);">$344 / hr</div>
+          <div class="kpi-sub">Based on ~10 hrs/week (~500 hrs/yr)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="container">
+    <div class="section-kicker">05 &bull; Low-Stress Weekly Execution Cadence</div>
+    <h2>The ~10-Hour/Week Solo Operating Rhythm</h2>
+    <p class="section-intro">
+      Designed around automated R and Python scripts so daily risk management and Sunday newsletter publication run on a predictable, repeatable schedule without intraday screen watching.
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="step-num">MON &ndash; THU &bull; 4:15 PM ET (15 MINS/DAY)</div>
+        <h3>Daily EOD Surveillance &amp; Execution</h3>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">
+          Pull daily CME <code>SR3</code> and Treasury settlements, run <code>sdm_sr3_ou_engine.R</code> to update 60-day OU Z-scores, and route passive 0.0025-tick limit orders via <code>IB Gateway</code> when |Z| &ge; 1.75 and &tau;<sub>1/2</sub> &le; 10 days.
+        </p>
+      </div>
+      <div class="card">
+        <div class="step-num">FRIDAY &bull; 4:30 PM ET (25 MINS)</div>
+        <h3>Weekly Close &amp; Regime Audit</h3>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">
+          Verify next week's FOMC, CPI, NFP, IMM roll, and repo-turn flags via <code>sdm_sr3_weekly_events.py</code>, flatten exposed 2-leg calendars ahead of Monday Tier-1 catalysts, and archive Flex Query P&amp;L logs.
+        </p>
+      </div>
+      <div class="card gold-accent">
+        <div class="step-num">SUNDAY &bull; 4:00 PM ET (30 MINS)</div>
+        <h3>Automated Curve Dynamics Issue</h3>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">
+          Execute <code>Rscript sdm_weekly_brief_builder.R</code> to compile updated Z-score tables, Monday–Friday regime matrices, and Base64 <code>quantmod</code> charts into <code>brief.html</code> and <code>brief.md</code> for subscriber dispatch.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="disclaimer">
+      <strong>Regulatory &amp; Publisher's Exclusion Notice:</strong> SDM Analytics LLC operates strictly as an impersonal quantitative financial research publisher under the U.S. Investment Advisers Act Publisher's Exclusion (15 U.S.C. &sect; 80b-2(a)(11)(D)) and CFTC Rule 4.14(a)(9). All publications, Z-score tables, and mathematical models in <em>Curve Dynamics</em> are provided for educational and informational purposes only and do not constitute personalized investment advice, commodity trading advice, or a solicitation to buy or sell any futures contract. Futures trading involves substantial risk of loss.
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 SDM Analytics LLC &bull; Samir Sharma, Founder &amp; Principal Researcher &bull; New York, NY</div>
+      <div>Document Reference: <code>SDM-SP-2026-14</code></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const proInput  = document.getElementById('proSubs');
+  const deskInput = document.getElementById('deskSubs');
+  const capInput  = document.getElementById('propCap');
+  const retInput  = document.getElementById('propRet');
+
+  function fmtUSD(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  function updateModel() {
+    const pro  = parseInt(proInput.value, 10);
+    const desk = parseInt(deskInput.value, 10);
+    const cap  = parseInt(capInput.value, 10);
+    const ret  = parseInt(retInput.value, 10) / 100.0;
+
+    document.getElementById('proSubsVal').textContent  = pro;
+    document.getElementById('deskSubsVal').textContent = desk;
+    document.getElementById('propCapVal').textContent  = fmtUSD(cap);
+    document.getElementById('propRetVal').textContent  = Math.round(ret * 100) + '%';
+
+    const newsletterARR = (pro * 49 * 12) + (desk * 99 * 12);
+    const tradingGain   = cap * ret;
+    const combined      = newsletterARR + tradingGain;
+    const hourly        = combined / 500.0;
+
+    document.getElementById('kpiNewsletter').textContent = fmtUSD(newsletterARR);
+    document.getElementById('kpiTotalSubs').textContent  = (pro + desk) + ' active paid subscribers';
+    document.getElementById('kpiTrading').textContent    = fmtUSD(tradingGain);
+    document.getElementById('kpiCombined').textContent   = fmtUSD(combined);
+    document.getElementById('kpiHourly').textContent     = fmtUSD(hourly) + ' / hr';
+  }
+
+  [proInput, deskInput, capInput, retInput].forEach(el => el.addEventListener('input', updateModel));
+  updateModel();
+</script>
+
+</body>
+</html>
